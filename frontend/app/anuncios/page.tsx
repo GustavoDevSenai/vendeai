@@ -3,15 +3,12 @@
 import { useEffect, useState } from "react"
 
 interface Anuncio {
-  data : {
-    title: string
+  title: string
   description: string
   priceInCents: number
   sellerId: string
   categoryId: string
   status: string
-  }
-  
 }
 
 export default function Anuncios() {
@@ -20,16 +17,19 @@ export default function Anuncios() {
 
   useEffect(() => {
     async function buscarAnuncios() {
-      const response = await fetch(
-        "http://localhost:3001/products"
-      )
+      try {
+        const response = await fetch(
+          "http://localhost:3001/products"
+        )
 
-      const data = await response.json()
+        const data = await response.json()
 
-      
-
-      setAnuncios(data)
-      setLoading(false)
+        setAnuncios(data.data ?? data)
+      } catch (error) {
+        console.error("Erro ao buscar anúncios:", error)
+      } finally {
+        setLoading(false)
+      }
     }
 
     buscarAnuncios()
@@ -69,17 +69,20 @@ export default function Anuncios() {
         </div>
       </header>
 
+
       <section className="max-w-6xl mx-auto px-6 py-10">
 
         <h2 className="text-3xl font-bold text-gray-900 mb-8">
           Anúncios
         </h2>
 
+
         {anuncios.length === 0 ? (
           <p className="text-gray-500">
             Nenhum anúncio encontrado.
           </p>
         ) : (
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {anuncios.map((anuncio, index) => (
@@ -91,31 +94,46 @@ export default function Anuncios() {
 
                 <div className="mb-4">
                   <span className="text-sm text-blue-600 font-medium">
-                    {anuncio.data.categoryId}
+                    {anuncio.categoryId}
                   </span>
                 </div>
 
+
                 <h3 className="text-xl font-bold text-gray-900">
-                  {anuncio.data.title}
+                  {anuncio.title}
                 </h3>
 
+
                 <p className="text-gray-600 mt-2">
-                  {anuncio.data.description}
+                  {anuncio.description}
                 </p>
+
 
                 <p className="text-2xl font-bold text-green-600 mt-5">
-                  R$ {(anuncio.data.priceInCents / 100).toFixed(2)}
+                  R$ {(anuncio.priceInCents / 100).toFixed(2)}
                 </p>
 
+
                 <div className="border-t mt-5 pt-4 text-sm text-gray-500">
-                  Vendedor: {anuncio.data.sellerId}
+                  Vendedor: {anuncio.sellerId}
                 </div>
+
+
+                <a
+                  href={`https://wa.me/5587999999999?text=Olá, tenho interesse no anúncio ${anuncio.title}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 block text-center bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
+                >
+                  💬 Conversar no WhatsApp
+                </a>
 
               </div>
 
             ))}
 
           </div>
+
         )}
 
       </section>
