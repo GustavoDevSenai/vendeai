@@ -114,7 +114,7 @@ export default function Anuncios() {
 
                 <p className="text-2xl font-bold text-green-600 mt-5">
                   R$ {(anuncio.priceInCents / 100).toFixed(2)}
-                </p>
+                </p> 
 
 
                 <div className="border-t mt-5 pt-4 text-sm text-gray-500">
