@@ -18,13 +18,16 @@ export default function Anuncios() {
   useEffect(() => {
     async function buscarAnuncios() {
       try {
-        const response = await fetch(
-          "http://localhost:3001/products"
-        )
+        const response = await fetch("/api/products")
 
         const data = await response.json()
 
-        setAnuncios(data.data ?? data)
+        const anunciosFormatados = data.map(
+          (item: { data: Anuncio }) => item.data
+        )
+
+        setAnuncios(anunciosFormatados)
+
       } catch (error) {
         console.error("Erro ao buscar anúncios:", error)
       } finally {
