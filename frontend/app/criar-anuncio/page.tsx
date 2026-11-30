@@ -14,7 +14,7 @@ export default function CriarAnuncio() {
     event.preventDefault()
 
     const response = await fetch(
-      "http://localhost:3001/products",
+      "/api/products",
       {
         method: "POST",
         headers: {
