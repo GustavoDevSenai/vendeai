@@ -1,46 +1,79 @@
 # VendeAí 🛒
 
-O **VendeAí** é uma aplicação de marketplace desenvolvida durante as aulas de desenvolvimento de sistemas.
+O **VendeAí** é uma aplicação de marketplace desenvolvida para facilitar a divulgação e negociação de produtos dentro de uma comunidade.
 
-A proposta é permitir que usuários possam **cadastrar e visualizar anúncios de produtos**, trabalhando conceitos de desenvolvimento backend e arquitetura de aplicações.
+A plataforma permite que usuários realizem cadastro, autenticação e gerenciamento de anúncios de produtos, aplicando conceitos modernos de desenvolvimento backend, organização de código e boas práticas de engenharia de software.
 
 ## 🚀 Tecnologias
 
 ### Backend
 
-* Node.js
-* NestJS
-* TypeScript
-* Class Validator
-* Vitest
+- Node.js
+- NestJS
+- TypeScript
+- TypeORM
+- MySQL
+- Class Validator
+- Vitest
 
-### Futuramente
+### Infraestrutura
 
-* Frontend
-* Banco de dados
-* Autenticação
-* Docker
-* CI/CD
+- Docker
+- Docker Compose
+
+### Em desenvolvimento
+
+- Frontend Web
+- Controle de acesso por perfil de usuário
+- Integração contínua (CI/CD)
 
 ## 📁 Estrutura do projeto
 
-```text
+```
 vendeai/
 ├── backend/
-└── frontend/
+├── frontend/
+├── docker-compose.yml
+├── README.md
+└── TESTING.md
 ```
 
-Atualmente, o desenvolvimento está concentrado no **backend**.
+## 🔐 Funcionalidades disponíveis
 
-## 🎯 Objetivo
+Nesta versão estão disponíveis:
 
-O projeto está sendo desenvolvido de forma incremental, aplicando conceitos como:
+- Cadastro de usuários;
+- Autenticação de usuários;
+- Cadastro de anúncios;
+- Consulta de anúncios;
+- Persistência de dados utilizando banco de dados relacional.
 
-* DTOs
-* Validação de dados
-* Arquitetura em camadas
-* Testes automatizados
-* Princípios SOLID
-* Boas práticas de desenvolvimento
+## 🧪 Testes
 
-> Projeto desenvolvido para fins educacionais e de prática em desenvolvimento de software.
+Esta aplicação possui uma build destinada à validação funcional.
+
+As orientações para execução do ambiente e realização dos testes estão disponíveis no arquivo:
+
+```
+TESTING.md
+```
+
+## 🎯 Objetivo do projeto
+
+O desenvolvimento do VendeAí busca aplicar práticas utilizadas em projetos reais de software, incluindo:
+
+- Arquitetura modular;
+- Organização de responsabilidades;
+- Validação de dados;
+- Persistência de informações;
+- Boas práticas de desenvolvimento;
+- Testes de software;
+- Evolução incremental da aplicação.
+
+## 📌 Observação
+
+Este projeto está em constante evolução. Novas funcionalidades e melhorias serão incorporadas conforme as próximas etapas de desenvolvimento e validação.
+
+---
+
+Projeto desenvolvido como aplicação prática de engenharia de software.
