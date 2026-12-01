@@ -1,5 +1,5 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
-import { UserRepository } from "../products/application/repositories/user.repository.js";
+import { UserRepository } from "../users/user.repository.js";
 
 @Injectable()
 export class AuthService {

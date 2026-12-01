@@ -6,11 +6,14 @@ import { ProductsModule } from './modules/products/product.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './modules/users/user.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { ConfigModule } from '@nestjs/config';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+
+    ConfigModule.forRoot(),
 	
     TypeOrmModule.forRoot({
   type: "mysql",
