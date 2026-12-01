@@ -1,8 +1,10 @@
 export interface CreateUserData {
+    id?: string
     name: string
     email: string
     password: string
     phone: string
+    role?: string
 }
 
 export class User {
@@ -30,6 +32,11 @@ export class User {
         return new User(data)
     }
 
+    get id(): string | undefined {
+	return this.data.id
+    }
+
+
     get name(): string{
         return this.data.name
     }
@@ -45,4 +52,8 @@ export class User {
      get phone(): string{
         return this.data.phone
     }
+
+     get role(): string{
+	return this.data.role ?? "MORADOR"
+     }
 }

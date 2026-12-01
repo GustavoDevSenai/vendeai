@@ -5,12 +5,13 @@ import { AppService } from './app.service.js';
 import { ProductsModule } from './modules/products/product.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './modules/users/user.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-
+	
     TypeOrmModule.forRoot({
   type: "mysql",
   host: process.env.DB_HOST,
@@ -22,8 +23,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   synchronize: true,
 }),
 
-    ProductsModule,
+    ProductsModule,	
     UsersModule,
+    AuthModule,
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com
     ObserveModule.forRoot({

@@ -21,7 +21,7 @@ services:
     env_file:
       - ./backend/.env
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3011:3001"
 
   frontend:
     build: ./frontend
@@ -30,7 +30,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3012:3000"
 
 volumes:
   mysql_data:

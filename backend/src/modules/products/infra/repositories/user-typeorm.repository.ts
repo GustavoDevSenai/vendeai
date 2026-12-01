@@ -17,9 +17,32 @@ export class UserTypeOrmRepository implements UserRepository{
             name: user.name,
             email: user.email,
             password: user.password,
-            phone: user.phone
+            phone: user.phone,
+	    role: user.role
         })
 
         await this.repository.save(userData)
     }
+
+async findByEmail(email: string): Promise<User | null> {
+
+    const userData = await this.repository.findOne({
+        where:{
+            email
+        }
+    })
+
+    if(!userData){
+        return null
+    }
+
+    return User.create({
+        id: userData.id,
+	name: userData.name,
+        email: userData.email,
+        password: userData.password,
+        phone: userData.phone,
+        role: userData.role
+    })
+}
 }

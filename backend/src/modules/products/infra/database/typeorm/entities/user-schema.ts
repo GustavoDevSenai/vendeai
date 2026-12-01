@@ -15,4 +15,9 @@ export class UserSchema {
     password: string
     @Column()
     phone: string
+    
+    @Column({
+        default: "MORADOR"
+    })
+    role: string
 }
